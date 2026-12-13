@@ -29,11 +29,15 @@ class CashRegister:
             "quantity": quantity
         })
 
-    def apply_discount(self):
-        if not self.previous_transactions:
-            print("There is no discount to apply.")
-            return
+        def apply_discount(self):
+            if not self.discount:
+                print("There is no discount to apply.")
+                return
         self.total -= self.total * (self.discount / 100)
+        if self.total.is_integer():
+            self.total = int(self.total)
+        print(f"After the discount, the total comes to ${self.total}.")
+
 
     def void_last_transaction(self):
         if not self.previous_transactions:
